@@ -72,7 +72,7 @@ GRAD_ACCUM   = 2      # Efektif batch = 64
 EPOCHS       = 4
 LR           = 2e-5
 WEIGHT_DECAY = 0.01
-WARMUP_RATIO = 0.06
+WARMUP_RATIO = 0.10
 LABEL_SMOOTH = 0.05
 MAX_GRAD_NORM = 1.0
 USE_AMP      = True   # fp16, RTX 4070 destekler — kapat
