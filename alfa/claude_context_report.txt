@@ -1,0 +1,333 @@
+══════════════════════════════════════════════════════════════════════════════
+  COMPETITION-AWARE EDA REPORT — Irrigation_Need (multiclass, ordinal)
+  Generated : 2026-04-27 23:21:03
+  Train     : 630,000 rows × 21 cols
+  Test      : 270,000 rows × 20 cols
+  Target    : Irrigation_Need  (ordinal: Low < Medium < High)
+  Metric    : balanced_accuracy
+══════════════════════════════════════════════════════════════════════════════
+
+══════════════════════════════════════════════════════════════════════════════
+  1. DATASET OVERVIEW & QUALITY
+══════════════════════════════════════════════════════════════════════════════
+  Train Rows           : 630,000
+  Train Cols           : 21
+  Train Memory         : 130.7 MB
+  Duplicates           : 0
+  Total missing cells  : 0
+  Duplicate IDs        : 0
+  Test Rows            : 270,000
+  Test Memory          : 52.9 MB
+  Test Missing         : 0
+  Train/Test ratio     : 2.33
+  ✓  No constant columns
+  ✓  No near-constant columns
+
+── Per-column summary ────────────────────────────────────────────────────
+  #   Column                      Type            Unique   Miss%  Test?
+  1   id                          id              630000    0.0%      ✓
+  2   Soil_Type                   cat                  4    0.0%      ✓
+  3   Soil_pH                     num                341    0.0%      ✓
+  4   Soil_Moisture               num               5223    0.0%      ✓
+  5   Organic_Carbon              num                131    0.0%      ✓
+  6   Electrical_Conductivity     num                341    0.0%      ✓
+  7   Temperature_C               num               2934    0.0%      ✓
+  8   Humidity                    num               6475    0.0%      ✓
+  9   Rainfall_mm                 num              19308    0.0%      ✓
+  10  Sunlight_Hours              num                701    0.0%      ✓
+  11  Wind_Speed_kmh              num               1935    0.0%      ✓
+  12  Crop_Type                   cat                  6    0.0%      ✓
+  13  Crop_Growth_Stage           cat                  4    0.0%      ✓
+  14  Season                      cat                  3    0.0%      ✓
+  15  Irrigation_Type             cat                  4    0.0%      ✓
+  16  Water_Source                cat                  4    0.0%      ✓
+  17  Field_Area_hectare          num               1466    0.0%      ✓
+  18  Mulching_Used               cat                  2    0.0%      ✓
+  19  Previous_Irrigation_mm      num              10110    0.0%      ✓
+  20  Region                      cat                  5    0.0%      ✓
+  21  Irrigation_Need             TARGET               3    0.0%      -
+
+── Dtype downcast (memory savings) ───────────────────────────────────────
+  Toplam tasarruf: ~26.4 MB
+  Column                               Cur   →       Sug     KB Save
+  Soil_pH                          float64   →   float32      2461.0
+  Soil_Moisture                    float64   →   float32      2461.0
+  Organic_Carbon                   float64   →   float32      2461.0
+  Electrical_Conductivity          float64   →   float32      2461.0
+  Temperature_C                    float64   →   float32      2461.0
+  Humidity                         float64   →   float32      2461.0
+  Rainfall_mm                      float64   →   float32      2461.0
+  Sunlight_Hours                   float64   →   float32      2461.0
+  Wind_Speed_kmh                   float64   →   float32      2461.0
+  Field_Area_hectare               float64   →   float32      2461.0
+  Previous_Irrigation_mm           float64   →   float32      2461.0
+
+  CODE:
+  ```python
+  df['Soil_pH'] = df['Soil_pH'].astype('float32')
+  df['Soil_Moisture'] = df['Soil_Moisture'].astype('float32')
+  df['Organic_Carbon'] = df['Organic_Carbon'].astype('float32')
+  df['Electrical_Conductivity'] = df['Electrical_Conductivity'].astype('float32')
+  df['Temperature_C'] = df['Temperature_C'].astype('float32')
+  df['Humidity'] = df['Humidity'].astype('float32')
+  df['Rainfall_mm'] = df['Rainfall_mm'].astype('float32')
+  df['Sunlight_Hours'] = df['Sunlight_Hours'].astype('float32')
+  df['Wind_Speed_kmh'] = df['Wind_Speed_kmh'].astype('float32')
+  df['Field_Area_hectare'] = df['Field_Area_hectare'].astype('float32')
+  df['Previous_Irrigation_mm'] = df['Previous_Irrigation_mm'].astype('float32')
+  ```
+
+══════════════════════════════════════════════════════════════════════════════
+  2. TARGET ANALYSIS — Irrigation_Need (ORDINAL)
+══════════════════════════════════════════════════════════════════════════════
+  Ordinal: Low < Medium < High
+    Low        :  369,917  ( 58.72%)  █████████████████████████████
+    Medium     :  239,074  ( 37.95%)  ██████████████████
+    High       :   21,009  (  3.33%)  █
+
+  Imbalance ratio : 17.61:1
+  🔴 EXTREME imbalance (17.6:1)
+
+  Minority class: 'High' (21,009 = 3.33%)
+  → balanced_accuracy = mean(per-class recall). Minority recall'ı kritik.
+
+  Random/majority predictor balanced_accuracy : 0.3333  (multiclass'ta her ikisi de aynı)
+
+  [Plot: eda_plots/target_distribution.png]
+
+══════════════════════════════════════════════════════════════════════════════
+  3. CATEGORICAL FEATURES ↔ TARGET
+══════════════════════════════════════════════════════════════════════════════
+  Feature                       Unique  CramersV       p-value  Strength
+  Crop_Growth_Stage                  4    0.3928      0.00e+00  STRONG ⭐⭐⭐
+  Mulching_Used                      2    0.3005      0.00e+00  STRONG ⭐⭐⭐
+  Water_Source                       4    0.0361      0.00e+00  negligible
+  Irrigation_Type                    4    0.0295     1.22e-233  negligible
+  Crop_Type                          6    0.0295     6.49e-229  negligible
+  Soil_Type                          4    0.0180      1.23e-84  negligible
+  Season                             3    0.0172      1.50e-79  negligible
+  Region                             5    0.0122      1.67e-36  negligible
+  ℹ  Strong/moderate categoricals: ['Crop_Growth_Stage', 'Mulching_Used']
+     → target encoding + interaction feature'ları için bu sütunlar
+
+  [Plot: eda_plots/cramers_v_matrix.png]
+
+══════════════════════════════════════════════════════════════════════════════
+  4. NUMERIC FEATURES ↔ TARGET (KW + Cohen's d + ordinal trend)
+══════════════════════════════════════════════════════════════════════════════
+  KW: sınıflar arasında dağılım farkı var mı?
+  Cohen's d (max-min class): standardize edilmiş etki büyüklüğü.
+  Spearman ρ vs ordinal target: monotonic ilişki var mı?  |ρ|>0.1 anlamlı.
+
+  Feature                       KW H     p-val   CohenD SpearmanRho     rho_p  Sig
+  Soil_Moisture             127598.78  0.00e+00    2.360     -0.4455  0.00e+00  ⭐⭐⭐ 📉
+  Temperature_C             41038.11  0.00e+00    1.308     +0.2421  0.00e+00  ⭐⭐⭐ 📈
+  Wind_Speed_kmh            41600.36  0.00e+00    1.100     +0.2516  0.00e+00  ⭐⭐⭐ 📈
+  Rainfall_mm                8973.57  0.00e+00    0.730     -0.0753  0.00e+00  ⭐⭐
+  Soil_pH                     303.52  1.23e-66    0.118     -0.0045  3.07e-04  ·
+  Electrical_Conductivity     311.44  2.35e-68    0.085     +0.0147  2.52e-31  ·
+  Humidity                    303.62  1.17e-66    0.048     -0.0214  1.32e-64  ·
+  Previous_Irrigation_mm      236.44  4.55e-52    0.043     +0.0190  3.31e-51  ·
+  Field_Area_hectare          260.06  3.38e-57    0.042     +0.0190  2.74e-51  ·
+  Sunlight_Hours               17.00  2.04e-04    0.029     +0.0004  7.43e-01  ·
+  Organic_Carbon               34.84  2.73e-08    0.015     +0.0070  2.56e-08  ·
+
+  Per-class means (top-3 by Cohen's d):
+    Soil_Moisture            → Low=43.31  Medium=29.74  High=17.67  [monotonic, ρ=-0.446]
+    Temperature_C            → Low=25.35  Medium=28.89  High=34.57  [monotonic, ρ=+0.242]
+    Wind_Speed_kmh           → Low=9.22  Medium=11.79  High=14.64  [monotonic, ρ=+0.252]
+
+  [Plot: eda_plots/distributions.png]
+  [Plot: eda_plots/conditional_distributions.png]
+  [Plot: eda_plots/correlation_heatmap.png]  (Pearson + Spearman yan yana)
+  ℹ  Numeric with class-mean shift: ['Soil_Moisture', 'Temperature_C', 'Wind_Speed_kmh', 'Rainfall_mm']
+  ℹ  Numeric with ordinal trend (|ρ|>0.1): ['Soil_Moisture', 'Temperature_C', 'Wind_Speed_kmh']
+
+══════════════════════════════════════════════════════════════════════════════
+  5. COVARIATE SHIFT — Train vs Test (PSI)
+══════════════════════════════════════════════════════════════════════════════
+  Thresholds: <0.1 stable | 0.1-0.2 warn | >0.2 CRITICAL
+
+  Feature                            PSI  Status
+  Rainfall_mm                     0.0001  ✓  stable
+  Temperature_C                   0.0001  ✓  stable
+  Electrical_Conductivity         0.0001  ✓  stable
+  Previous_Irrigation_mm          0.0001  ✓  stable
+  Humidity                        0.0001  ✓  stable
+  Soil_Moisture                   0.0000  ✓  stable
+  Field_Area_hectare              0.0000  ✓  stable
+  Sunlight_Hours                  0.0000  ✓  stable
+  Crop_Type                       0.0000  ✓  stable
+  Organic_Carbon                  0.0000  ✓  stable
+  Wind_Speed_kmh                  0.0000  ✓  stable
+  Irrigation_Type                 0.0000  ✓  stable
+  Soil_pH                         0.0000  ✓  stable
+  Mulching_Used                   0.0000  ✓  stable
+  Water_Source                    0.0000  ✓  stable
+  Crop_Growth_Stage               0.0000  ✓  stable
+  Soil_Type                       0.0000  ✓  stable
+  Region                          0.0000  ✓  stable
+  Season                          0.0000  ✓  stable
+
+  Summary: 0 unstable, 0 warning, 19 stable
+
+── Unseen test categories ────────────────────────────────────────────────
+  ✓  No new categories in test
+
+  [Plot: eda_plots/psi_bars.png]
+
+══════════════════════════════════════════════════════════════════════════════
+  6. ADVERSARIAL VALIDATION (train ≟ test)
+══════════════════════════════════════════════════════════════════════════════
+  Train→0, Test→1 etiketle, binary CLF eğit. AUC≈0.5 → güvenli.
+
+  Adversarial AUC : 0.5040
+  ✓  ≈0.5 → train ve test aynı dağılım. CV güvenilir.
+
+  Top 10 adversarial-importance feature:
+    Wind_Speed_kmh               importance=     529
+    Soil_Moisture                importance=     527
+    Soil_pH                      importance=     499
+    Sunlight_Hours               importance=     495
+    Electrical_Conductivity      importance=     488
+    Previous_Irrigation_mm       importance=     476
+    Organic_Carbon               importance=     474
+    Humidity                     importance=     474
+    Field_Area_hectare           importance=     456
+    Temperature_C                importance=     450
+
+══════════════════════════════════════════════════════════════════════════════
+  7. INTERACTIONS — Top-2 categoricals × Target
+══════════════════════════════════════════════════════════════════════════════
+  En güçlü 2: 'Crop_Growth_Stage' (V=0.393) × 'Mulching_Used' (V=0.300)
+
+  group                                count       Low    Medium      High
+  Flowering/No                         86367     15.7%     73.7%     10.6%
+  Flowering/Yes                        71196     48.7%     49.9%      1.4%
+  Harvest/No                           83054     76.2%     23.2%      0.6%
+  Harvest/Yes                          84635     93.2%      6.7%      0.1%
+  Sowing/No                            67088     77.6%     22.0%      0.3%
+  Sowing/Yes                           80414     95.1%      4.8%      0.0%
+  Vegetative/No                        79944     14.9%     74.3%     10.8%
+  Vegetative/Yes                       77302     50.5%     47.6%      1.9%
+
+── Yüksek-saflık grupları (≥80% one class) ───────────────────────────────
+  Harvest        + Yes        → Low: 93.2% (n=84,635)
+  Sowing         + Yes        → Low: 95.1% (n=80,414)
+  ℹ  Etkileşim feature'ı oluştur:
+     CODE: df['Crop_Growth_Stage_x_Mulching_Used'] = df['Crop_Growth_Stage'].astype(str)+'_'+df['Mulching_Used'].astype(str)
+
+══════════════════════════════════════════════════════════════════════════════
+  8. DECISION RULES (shallow tree)
+══════════════════════════════════════════════════════════════════════════════
+  Sığ DT (depth=3, balanced) → tek-feature kuralları çıkarır.
+
+  Tree (depth=3):
+    |--- Soil_Moisture <= 24.99
+    |   |--- Temperature_C <= 29.99
+    |   |   |--- Rainfall_mm <= 353.75
+    |   |   |   |--- class: 0
+    |   |   |--- Rainfall_mm >  353.75
+    |   |   |   |--- class: 2
+    |   |--- Temperature_C >  29.99
+    |   |   |--- Wind_Speed_kmh <= 9.99
+    |   |   |   |--- class: 2
+    |   |   |--- Wind_Speed_kmh >  9.99
+    |   |   |   |--- class: 0
+    |--- Soil_Moisture >  24.99
+    |   |--- Crop_Growth_Stage <= 0.50
+    |   |   |--- Wind_Speed_kmh <= 9.99
+    |   |   |   |--- class: 1
+    |   |   |--- Wind_Speed_kmh >  9.99
+    |   |   |   |--- class: 2
+    |   |--- Crop_Growth_Stage >  0.50
+    |   |   |--- Crop_Growth_Stage <= 2.50
+    |   |   |   |--- class: 1
+    |   |   |--- Crop_Growth_Stage >  2.50
+    |   |   |   |--- class: 2
+    
+
+── DT feature importance ─────────────────────────────────────────────────
+    Soil_Moisture                0.4485
+    Crop_Growth_Stage            0.2222
+    Temperature_C                0.1665
+    Wind_Speed_kmh               0.1108
+    Rainfall_mm                  0.0519
+
+  3-fold balanced_accuracy: 0.8185
+  → Sığ kurallarla %81.8 accuracy → kuralların gücünün göstergesi.
+
+══════════════════════════════════════════════════════════════════════════════
+  9. LIGHTGBM BASELINE (proper categorical_feature + balanced_accuracy)
+══════════════════════════════════════════════════════════════════════════════
+  KRİTİK: LightGBM'e categorical_feature parametresi ZORUNLU. 
+  Senin yarışma kodun (kagglebestresultfornow) bu paramı vermiyor → skor altında.
+
+  Fold 1: balanced_accuracy=0.96157  (best_iter=296)
+  Fold 2: balanced_accuracy=0.96183  (best_iter=300)
+  Fold 3: balanced_accuracy=0.96207  (best_iter=300)
+
+  Mean balanced_accuracy: 0.96182 ± 0.00021
+  → Mevcut yarışma OOF skorun bu BASIT baseline'ın üzerinde olmalı.
+
+── LightGBM feature importance (gain) ────────────────────────────────────
+    Crop_Growth_Stage                 1335110 (CAT)
+    Soil_Moisture                     1247590
+    Temperature_C                      796554
+    Wind_Speed_kmh                     752775
+    Mulching_Used                      628900 (CAT)
+    Rainfall_mm                        329646
+    Previous_Irrigation_mm              41597
+    Humidity                            32425
+    Soil_pH                             16335
+    Field_Area_hectare                  15868
+    Electrical_Conductivity             15802
+    Sunlight_Hours                      15688
+    Organic_Carbon                      14117
+    Crop_Type                            2826 (CAT)
+    Season                               2669 (CAT)
+
+══════════════════════════════════════════════════════════════════════════════
+  10. STRATEGIC SUMMARY — Skoru yükselten adımlar
+══════════════════════════════════════════════════════════════════════════════
+  ÖZET:
+    • Target          : Irrigation_Need (Low < Medium < High)
+    • Class imbalance : 17.6:1 (minority='High')
+    • En güçlü cat    : Crop_Growth_Stage (V=0.393)
+    • En güçlü num    : Soil_Moisture (CohenD=2.360)
+    • Adversarial AUC : 0.5040  (OK)
+    • Baseline LGB CV : 0.96182 balanced_accuracy
+
+── PRIORITY ACTION LIST (en yüksek ROI'lu önce) ──────────────────────────
+
+  1.  ★★★ LightGBM'e categorical_feature parametresi GEREK (free win)
+        cat_idx = [i for i,c in enumerate(feat_cols) if c in CAT_COLS]
+        lgb.Dataset(X, y, categorical_feature=cat_idx)
+
+  2.  ★★★ K-fold target encoding (top-2 categoricals)
+        from category_encoders import TargetEncoder
+        # K-fold içinde fit_transform/transform — leakage yok!
+
+  3.  ★★★ Sample weight (minority için 2-3x) + threshold tuning
+        Birlikte Optuna'da joint optimize et — şu an çift düzeltme.
+
+  4.  ★★  Top-2 kategoriğin etkileşim feature'ı:
+        df['catA_x_catB'] = df['catA'].astype(str)+'_'+df['catB'].astype(str)
+
+  5.  ★★  Frequency encoding (target encoding'e ek olarak):
+        df['c_freq'] = df['c'].map(df['c'].value_counts())
+
+  6.  ★★  Ordinal classification: Frank-Hall decomposition
+        Binary-1: Low vs {Medium,High}    → P1
+        Binary-2: {Low,Medium} vs High    → P2
+        Joint score = P1 * P2
+
+  7.  ★★  Hyperparameter tuning (Optuna 50-trial)
+        num_leaves[20-300], lr[0.01-0.1], min_child_samples[10-100],
+        feature_fraction[0.5-1.0], reg_alpha/lambda[0-10]
+
+  8.  ★   Multi-seed bagging (3-5 seed) — variance düşürme
+
+  9.  ★   XGBoost + CatBoost ensemble (0.4*lgb + 0.4*xgb + 0.2*cat)
+
+  10. ★   Pseudo-labeling: test'in conf>0.95 örneklerini train'e ekle, retrain
